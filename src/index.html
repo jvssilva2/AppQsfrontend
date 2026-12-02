@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafeteria Express | Simulador de Pedido</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container">
+      <h1>Cafeteria Express</h1>
+      <p>Monte seu pedido, aplique cupons promocionais e finalize online.</p>
+    </div>
+  </header>
+
+  <main class="container layout-principal">
+    <!-- Catálogo de Produtos -->
+    <section class="card" aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Cardápio</h2>
+      <ul class="lista-produtos">
+        <li class="item-produto">
+          <div>
+            <strong>Café Expresso</strong>
+            <span class="preco">R$ 8,00</span>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primario"
+            data-testid="add-cafe"
+            data-id="cafe"
+          >
+            Adicionar
+          </button>
+        </li>
+
+        <li class="item-produto">
+          <div>
+            <strong>Cappuccino Cremoso</strong>
+            <span class="preco">R$ 14,00</span>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primario"
+            data-testid="add-cappuccino"
+            data-id="cappuccino"
+          >
+            Adicionar
+          </button>
+        </li>
+
+        <li class="item-produto">
+          <div>
+            <strong>Pão de Queijo</strong>
+            <span class="preco">R$ 10,00</span>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primario"
+            data-testid="add-pao"
+            data-id="pao"
+          >
+            Adicionar
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Carrinho e Checkout -->
+    <section class="card" aria-labelledby="titulo-carrinho">
+      <div class="topo-carrinho">
+        <h2 id="titulo-carrinho">Seu Pedido</h2>
+        <button
+          type="button"
+          class="btn btn-secundario"
+          data-testid="limpar-carrinho"
+        >
+          Limpar
+        </button>
+      </div>
+
+      <p class="texto-vazio" data-testid="carrinho-vazio">
+        Nenhum item adicionado ao carrinho.
+      </p>
+      <ul class="lista-carrinho" data-testid="lista-carrinho"></ul>
+
+      <!-- Cupom -->
+      <div class="bloco-cupom">
+        <label for="input-cupom">Cupom de desconto (use <code>CAFE10</code> acima de R$ 30,00)</label>
+        <div class="linha-cupom">
+          <input
+            type="text"
+            id="input-cupom"
+            data-testid="input-cupom"
+            placeholder="Ex: CAFE10"
+          />
+          <button
+            type="button"
+            class="btn btn-secundario"
+            data-testid="btn-aplicar-cupom"
+          >
+            Aplicar
+          </button>
+        </div>
+        <p
+          class="feedback"
+          data-testid="msg-cupom"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </div>
+
+      <!-- Resumo Financeiro -->
+      <div class="resumo-financeiro">
+        <div class="linha-resumo">
+          <span>Subtotal:</span>
+          <strong data-testid="valor-subtotal">R$ 0,00</strong>
+        </div>
+        <div class="linha-resumo">
+          <span>Desconto:</span>
+          <strong data-testid="valor-desconto">R$ 0,00</strong>
+        </div>
+        <div class="linha-resumo">
+          <span>Frete (grátis a partir de R$ 40,00):</span>
+          <strong data-testid="valor-frete">R$ 0,00</strong>
+        </div>
+        <div class="linha-resumo total">
+          <span>Total:</span>
+          <strong data-testid="valor-total">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <!-- Finalização -->
+      <form class="form-checkout" id="form-checkout" novalidate>
+        <label for="input-nome">Nome do cliente</label>
+        <input
+          type="text"
+          id="input-nome"
+          data-testid="input-nome"
+          placeholder="Digite seu nome (mín. 3 letras)"
+          required
+        />
+        <button
+          type="submit"
+          class="btn btn-confirmar"
+          data-testid="btn-finalizar"
+        >
+          Finalizar Pedido
+        </button>
+      </form>
+
+      <div
+        class="feedback-checkout"
+        data-testid="msg-checkout"
+        role="alert"
+        aria-live="assertive"
+      ></div>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
